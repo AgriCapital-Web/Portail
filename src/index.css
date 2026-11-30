@@ -757,3 +757,58 @@ main.client-login-page .client-login-card {
 @media (prefers-reduced-motion: reduce) {
   .client-page-content [data-slot="card"], .promo-float * { animation: none !important; transition: none !important; }
 }
+
+
+/* Responsive correction — readable controls, fluid use of viewport, no page overflow. */
+html, body, #root { width: 100%; max-width: 100%; min-width: 320px; overflow-x: clip; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
+.client-page-content, .client-page-content > *, .client-page-content [data-slot="card"],
+.client-page-content [role="tabpanel"], .client-page-content section, .client-page-content main {
+  min-width: 0; max-width: 100%;
+}
+.client-page-content { overflow-x: clip; overflow-wrap: anywhere; }
+.client-page-content [class~="text-[8px]"], .client-page-content [class~="text-[9px]"],
+.client-page-content [class~="text-[10px]"], .client-page-content [class~="text-[11px]"] {
+  font-size: max(.75rem, 12px) !important; line-height: 1.4 !important;
+}
+.client-page-content input, .client-page-content select, .client-page-content textarea { min-width: 0; max-width: 100%; }
+.client-page-content table { width: 100%; max-width: 100%; }
+@media (max-width: 767px) {
+  main.client-login-page { height: 100svh !important; min-height: 100svh !important; width: 100%; padding: .5rem !important; overflow: hidden !important; }
+  main.client-login-page > div.grid { display: flex !important; flex-direction: column; justify-content: center; align-items: stretch; gap: clamp(.25rem, 1.2svh, .65rem); height: 100%; min-height: 0; width: 100%; }
+  main.client-login-page > div.grid > section { display: flex; flex: 1 1 auto; min-height: 0; width: 100%; align-items: center; justify-content: center; padding: .25rem clamp(.25rem, 2.5vw, .75rem) !important; overflow: hidden; }
+  main.client-login-page > div.grid > section > div { display: flex; width: 100%; max-width: 34rem; max-height: 100%; min-height: 0; flex-direction: column; justify-content: center; gap: clamp(.25rem, 1svh, .6rem); }
+  main.client-login-page .client-login-logo { display: block; width: auto !important; height: clamp(2.6rem, 7svh, 4.25rem) !important; max-height: 8svh !important; max-width: min(48vw, 13rem) !important; object-fit: contain; }
+  main.client-login-page .client-login-card { width: 100%; max-height: calc(100% - .25rem); min-height: 0; overflow-y: auto; overflow-x: hidden; padding: clamp(.75rem, 2svh, 1.15rem) clamp(.75rem, 3vw, 1.1rem) !important; border-radius: 1.1rem; gap: clamp(.45rem, 1.2svh, .75rem); scrollbar-width: none; }
+  main.client-login-page .client-login-card::-webkit-scrollbar { display: none; }
+  main.client-login-page .client-login-card > div:first-child { margin-bottom: .25rem; }
+  main.client-login-page .client-login-card h1 { font-size: clamp(1.25rem, 5.2vw, 1.65rem) !important; line-height: 1.2 !important; }
+  main.client-login-page .client-login-card p, main.client-login-page .client-login-card label, main.client-login-page .client-login-card .text-sm, main.client-login-page .client-login-card .text-xs { font-size: clamp(.875rem, 3.6vw, 1rem) !important; line-height: 1.35 !important; }
+  main.client-login-page .client-login-card input, main.client-login-page .client-login-card .phone-input { min-height: 3rem !important; height: 3rem !important; font-size: 16px !important; }
+  main.client-login-page .client-login-card button, main.client-login-page .client-login-card [role="button"] { min-height: 2.8rem; height: auto; padding: .65rem .8rem; font-size: clamp(.875rem, 3.5vw, 1rem) !important; line-height: 1.3; white-space: normal; }
+  main.client-login-page .client-login-card input.text-center { min-height: 3rem !important; }
+  main.client-login-page .client-login-card > div:last-child { margin-top: .4rem; padding-top: .45rem; }
+  main.client-login-page .client-login-card > div:last-child p { margin-bottom: .35rem; }
+  main.client-login-page > div.grid > section > div > p, main.client-login-page > div.grid > section > div > div:last-child { margin-top: .25rem; }
+  .client-page-content { padding-inline: .75rem !important; padding-bottom: 5rem !important; }
+  .client-page-content [data-slot="card"] { border-radius: 1rem; }
+  .client-page-content [data-slot="card"] > div { min-width: 0; }
+  .client-page-content h1 { font-size: clamp(1.2rem, 5vw, 1.55rem); line-height: 1.25; overflow-wrap: anywhere; }
+  .client-page-content h2 { font-size: clamp(1.05rem, 4.3vw, 1.35rem); line-height: 1.3; overflow-wrap: anywhere; }
+  .client-page-content p, .client-page-content label { overflow-wrap: anywhere; }
+  .client-page-content [role="tablist"] { width: 100%; max-width: 100%; overflow-x: auto; }
+  .client-page-content [role="tabpanel"] { width: 100%; min-width: 0; }
+  .client-page-content .grid { min-width: 0; }
+  .client-page-content button { max-width: 100%; white-space: normal; }
+  .promo-float { max-width: calc(100vw - 1rem); }
+}
+@media (max-height: 700px) and (max-width: 767px) {
+  main.client-login-page .client-login-logo { display: none; }
+  main.client-login-page > div.grid > section > div { max-width: 32rem; }
+  main.client-login-page .client-login-card { padding-block: .65rem !important; gap: .35rem; }
+  main.client-login-page .client-login-card > div:first-child { margin-bottom: .1rem; }
+  main.client-login-page .client-login-card .space-y-5 > * + * { margin-top: .45rem; }
+  main.client-login-page .client-login-card .space-y-3 > * + * { margin-top: .45rem; }
+  main.client-login-page > div.grid > section > div > p, main.client-login-page > div.grid > section > div > div:last-child { display: none; }
+}
