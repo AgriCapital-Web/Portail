@@ -51,10 +51,9 @@ window.addEventListener("vite:preloadError", (event) => {
     window.location.reload();
   }
 });
-window.addEventListener("pageshow", () => {
-  sessionStorage.removeItem("ac_portal_chunk_retry");
-});
-
+// Le verrou de récupération reste actif pendant toute la session de l'onglet.
+// Ne pas le supprimer sur pageshow : cet événement se déclenche aussi après
+// le rechargement de secours et réautoriserait une boucle infinie.
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <PortalErrorBoundary>
