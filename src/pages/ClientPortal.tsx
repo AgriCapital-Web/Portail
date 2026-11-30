@@ -145,19 +145,26 @@ const ClientPortal = () => {
           sessionStorage.setItem("agri_client", JSON.stringify(nextClient));
           sessionStorage.setItem("agri_plantations", JSON.stringify(nextPlantations));
           sessionStorage.setItem("agri_paiements", JSON.stringify(nextPaiements));
-        } else if (!cancelled && error) {
+        } else if (!cancelled) {
           const httpStatus = error?.context?.status;
-          if (httpStatus === 401 || httpStatus === 403 || !storedClient) {
+          const invalidSession = httpStatus === 401 || httpStatus === 403
+            || data?.code === "SESSION_EXPIRED" || data?.code === "SESSION_INVALID";
+          if (invalidSession) {
             clearPortalSession();
             setClient(null);
             setPlantations([]);
             setPaiements([]);
             if (pathname !== "/") navigate("/", { replace: true });
+          } else {
+            // Une panne passagère ne doit jamais effacer les données déjà affichées.
+            console.warn("[AC_Clients] actualisation différée; données locales conservées", data?.error || error?.message || "Réponse temporairement indisponible");
+            if (!storedClient && pathname !== "/") navigate("/", { replace: true });
           }
         }
       } catch (error: any) {
-        if (!cancelled && !navigator.onLine) {
-          console.warn("[AC_Clients] session conservée hors ligne", error?.message || error);
+        if (!cancelled) {
+          console.warn("[AC_Clients] restauration différée; session locale conservée", error?.message || error);
+          if (!storedClient && pathname !== "/") navigate("/", { replace: true });
         }
       } finally {
         if (!cancelled) setRestoring(false);
