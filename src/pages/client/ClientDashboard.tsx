@@ -193,6 +193,22 @@ const ClientDashboard = ({
 
       <main className="client-page-content flex-1 container mx-auto px-3 min-[420px]:px-4 sm:px-5 lg:px-8 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 w-full max-w-[1400px] pb-8 lg:pb-12 pt-4 lg:pt-6 min-w-0">
         
+        {/* Accès principal à la plantation : placé immédiatement en haut de l'accueil */}
+        {plantations.length > 0 && (
+          <Button
+            onClick={onPlantationHub}
+            className="w-full min-h-[68px] lg:col-span-12 flex items-center gap-3 rounded-2xl border border-[#B9DCC8] bg-white px-4 py-3 text-[#145C3B] shadow-sm hover:bg-[#F3FAF5] hover:shadow-md"
+            variant="outline"
+          >
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#E6F4EB] text-[#16834D]"><Leaf className="h-5 w-5" /></span>
+            <span className="min-w-0 flex-1 text-left">
+              <span className="block text-sm font-extrabold">Ma Plantation</span>
+              <span className="mt-0.5 block text-[11px] font-medium text-[#68766E]">Accéder au suivi, à la carte, aux médias et aux rapports</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 text-[#16834D]" />
+          </Button>
+        )}
+
         {/* Profile Card */}
         <Card className="border-0 shadow-xl overflow-hidden rounded-2xl min-w-0 lg:col-span-5" style={{ background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}>
           <CardContent className="p-4">
@@ -402,24 +418,7 @@ const ClientDashboard = ({
                           return (
                             <div key={step.key ?? step.code ?? step.label} className="flex min-w-0 items-start gap-2.5 rounded-lg bg-[#F8FAF8] p-2.5">
                               <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${done ? "bg-[#16834D] text-white" : inProgress ? "bg-amber-100 text-amber-700" : "bg-[#E9EEEA] text-[#78857E]"}`}>
-                                {done ? <CheckCircle className="h-3.5 w-3.5" /> : inProgress ? <Clock className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
-                              </span>
-                              <div className="min-w-0 flex-1"><p className="text-xs font-semibold leading-snug text-[#35463E]">{step.label}</p>{dateLabel && <p className="mt-1 text-[10px] text-[#78857E]">{dateLabel}</p>}</div>
-                              <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${done ? "bg-[#E4F3E9] text-[#16834D]" : inProgress ? "bg-amber-100 text-amber-700" : "bg-[#EEF1EF] text-[#69756E]"}`}>{done ? "Terminée" : inProgress ? "En cours" : "À venir"}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })()}
-        {/* CTA Ma Plantation (nouveau hub complet) */}
-        {plantations.length > 0 && (
-          <Button onClick={onPlantationHub} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white lg:col-span-6">
+                               ton onClick={onPlantationHub} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white lg:col-span-6">
             <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center"><Leaf className="h-5 w-5" /></div>
             <span className="flex-1 text-left">Ma Plantation<span className="block text-[10px] font-normal opacity-80">Progression · Médias · Carte · Rapports</span></span>
             <ArrowRight className="h-5 w-5" />
