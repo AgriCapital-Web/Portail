@@ -7,6 +7,7 @@ import logoWhiteBg from "@/assets/logo-white-bg.png";
 import { Loader2, ArrowRight, MessageCircle, ShieldCheck, KeyRound, ArrowLeft, Lock, Sparkles, CheckCircle2 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import PortalAccessSupportDialog from "@/components/client/PortalAccessSupportDialog";
+import PromoFloating from "@/components/client/PromoFloating";
 import { createDemoAccount } from "@/data/demoAccount";
 const PhoneNumberField = lazy(() => import("@/components/client/PhoneNumberField"));
 
@@ -235,6 +236,7 @@ const ClientHome = ({ onLogin }: ClientHomeProps) => {
         <meta name="description" content="Accédez à votre espace client AgriCapital." />
       </Helmet>
 
+      <PromoFloating mode="welcome" />
       <main className="client-login-page h-[100svh] min-h-[100dvh] w-full overflow-hidden bg-background">
         <div className="grid h-full min-h-0 w-full grid-cols-1 md:grid-cols-[52%_48%]">
           <aside className="relative hidden h-full min-h-0 md:flex flex-col items-center justify-center overflow-hidden bg-[#00643C] px-8 py-6 text-white">
