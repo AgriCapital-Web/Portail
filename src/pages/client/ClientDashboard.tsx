@@ -418,14 +418,33 @@ const ClientDashboard = ({
                           return (
                             <div key={step.key ?? step.code ?? step.label} className="flex min-w-0 items-start gap-2.5 rounded-lg bg-[#F8FAF8] p-2.5">
                               <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${done ? "bg-[#16834D] text-white" : inProgress ? "bg-amber-100 text-amber-700" : "bg-[#E9EEEA] text-[#78857E]"}`}>
-                               ton onClick={onPlantationHub} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white lg:col-span-6">
-            <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center"><Leaf className="h-5 w-5" /></div>
-            <span className="flex-1 text-left">Ma Plantation<span className="block text-[10px] font-normal opacity-80">Progression · Médias · Carte · Rapports</span></span>
-            <ArrowRight className="h-5 w-5" />
-          </Button>
-        )}
+                                {done ? <CheckCircle className="h-3.5 w-3.5" /> : inProgress ? <Clock className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-xs font-semibold text-[#35463E]">{step.label}</p>
+                                <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] text-[#78857E]">
+                                  <span>{done ? "Terminée" : inProgress ? "En cours" : "À venir"}</span>
+                                  {dateLabel && <span>· {dateLabel}</span>}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })()}
 
-        {/* CTA Paiement */}
+        <Button onClick={onPlantationHub} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white lg:col-span-6">
+          <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center"><Leaf className="h-5 w-5" /></div>
+          <span className="flex-1 text-left">Ma Plantation<span className="block text-[10px] font-normal opacity-80">Progression · Médias · Carte · Rapports</span></span>
+          <ArrowRight className="h-5 w-5" />
+        </Button>
+
         {canPay && <Button onClick={() => handlePayment()} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl btn-brand lg:col-span-6">
           <CreditCard className="h-5 w-5" />
           <span className="flex-1 text-left">Effectuer un paiement</span>
