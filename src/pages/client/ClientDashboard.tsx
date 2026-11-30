@@ -154,7 +154,8 @@ const ClientDashboard = ({
   }, [client.telephone, toast, isDemo]);
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(180deg, #00643C 0%, #004d2e 28%, #f8f7f4 28.1%, #f8f7f4 100%)' }}>\n      <Dialog open={showAccessSaved} onOpenChange={setShowAccessSaved}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(180deg, #00643C 0%, #004d2e 28%, #f8f7f4 28.1%, #f8f7f4 100%)' }}>
+      <Dialog open={showAccessSaved} onOpenChange={setShowAccessSaved}>
         <DialogContent className="max-w-sm text-center rounded-2xl">
           <DialogHeader>
             <DialogTitle className="flex flex-col items-center gap-3 text-lg">
