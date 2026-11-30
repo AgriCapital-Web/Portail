@@ -35,7 +35,7 @@ export default function StakeholderDashboard({client,plantations,onPlantationHub
       </div>
     </header>
 
-    <main className="mx-auto max-w-6xl space-y-4 p-3 sm:p-5">
+    <main className="client-page-content mx-auto max-w-6xl space-y-4 p-3 sm:p-5">
       <div className="rounded-2xl bg-white p-4 shadow-sm">
         <div className="flex items-center gap-2"><UserRound className="h-5 w-5 text-primary"/><div><p className="text-lg font-bold">Mon espace AgriCapital</p><p className="text-xs text-muted-foreground">Vos informations foncières, attributions, plantations et échanges avec AgriCapital.</p></div></div>
         <Badge className="mt-3 bg-primary/10 text-primary hover:bg-primary/10">{roleLabel}</Badge>
