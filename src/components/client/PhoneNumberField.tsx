@@ -117,7 +117,7 @@ export default function PhoneNumberField({
             aria-label="Rechercher un pays et son indicatif"
             aria-expanded={open}
             disabled={disabled}
-            className="h-11 w-[88px] min-w-[88px] shrink-0 justify-between gap-1 px-2 text-sm phone-input"
+            className="h-11 w-[104px] min-w-[104px] shrink-0 justify-between gap-1.5 px-2.5 text-sm phone-input"
           >
             <span className="flex min-w-0 items-center gap-2">
               <span aria-hidden="true">{selected ? countryFlag(selected.code) : "🌍"}</span>
