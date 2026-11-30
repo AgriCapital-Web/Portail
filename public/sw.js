@@ -1,6 +1,6 @@
-const CACHE_NAME = "agricapital-client-shell-v17";
+const CACHE_NAME = "agricapital-client-shell-v18";
 const APP_ORIGIN = self.location.origin;
-const BRAND_ICON = "/brand-icon.svg?v=20261130-1";
+const BRAND_ICON = "/brand-icon.svg?v=20261130-2";
 const BRAND_LOGO = "/logo-agricapital.png?v=20261124-1";
 
 self.addEventListener("install", (event) => {
