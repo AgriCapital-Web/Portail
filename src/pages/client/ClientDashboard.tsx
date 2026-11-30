@@ -314,6 +314,7 @@ const ClientDashboard = ({
         })()}
 
         {client?.technique_progression?.length > 0 && (() => {
+          const normalizeStep = (value:any) => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[ -]+/g, "_");
           const order = new Map(progressionReferences.map((r:any) => [r.code, Number(r.ordre)]));
           const progression = [...client.technique_progression].sort((a:any, b:any) => {
             const ao = order.get(a.key ?? a.code ?? a.type);
@@ -324,25 +325,92 @@ const ClientDashboard = ({
             return 0;
           });
           const completed = progression.filter((e:any) => e.statut === "termine").length;
+          const pct = progression.length ? Math.round(completed / progression.length * 100) : 0;
+          const phaseFor = (step:any) => {
+            const key = normalizeStep((step.key ?? step.code ?? step.type ?? "") + "_" + (step.label ?? ""));
+            if (/defrich|nettoy|piquet|trouaison|validation_parcelle|prepar|terrain/.test(key)) return "preparation";
+            if (/mise_en_terre|remplacement|plant|installation/.test(key)) return "installation";
+            if (/entretien|fertilis|desherb|sarcl|traitement|suivi/.test(key)) return "entretien";
+            if (/production|recolt|regime/.test(key)) return "production";
+            return "finalisation";
+          };
+          const phases = [
+            { id:"preparation", title:"Préparation du terrain", color:"#D97706", tint:"bg-amber-50 text-amber-700 border-amber-200" },
+            { id:"installation", title:"Mise en place des plants", color:"#16834D", tint:"bg-emerald-50 text-emerald-700 border-emerald-200" },
+            { id:"entretien", title:"Entretien et suivi", color:"#0E7490", tint:"bg-cyan-50 text-cyan-700 border-cyan-200" },
+            { id:"production", title:"Production et récolte", color:"#7C3AED", tint:"bg-violet-50 text-violet-700 border-violet-200" },
+            { id:"finalisation", title:"Finalisation", color:"#64748B", tint:"bg-slate-50 text-slate-700 border-slate-200" },
+          ].map(phase => {
+            const steps = progression.filter((step:any) => phaseFor(step) === phase.id);
+            return { ...phase, steps, done:steps.filter((step:any) => step.statut === "termine").length };
+          }).filter(phase => phase.steps.length);
+          const nextStep = progression.find((step:any) => step.statut !== "termine");
+          const formatStepDate = (value:any) => {
+            if (!value) return null;
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? null : format(date, "dd/MM/yyyy", { locale: fr });
+          };
           return (
-            <Card className="rounded-2xl shadow-sm lg:col-span-12 border-[#DDE5E0]">
-              <CardContent className="p-3 sm:p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-wide text-[#5F6D65] font-medium">Suivi technique</p>
-                    <p className="font-bold text-base sm:text-lg text-[#24352D]">Progression réelle de votre plantation</p>
+            <Card className="rounded-2xl shadow-sm lg:col-span-12 border-[#DDE5E0] overflow-hidden">
+              <CardContent className="p-4 sm:p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#16834D] font-bold">Suivi technique</p>
+                    <h3 className="mt-1 font-bold text-base sm:text-lg text-[#24352D]">Progression réelle de votre plantation</h3>
+                    <p className="mt-1 text-xs text-[#68766E]">Les travaux sont organisés par grandes phases.</p>
                   </div>
-                  <Badge variant="outline" className="shrink-0 text-[10px]">{completed}/{progression.length} terminées</Badge>
+                  <div className="shrink-0 rounded-xl bg-[#EAF5EE] px-3 py-2 text-right">
+                    <p className="text-xl font-extrabold leading-none tabular-nums text-[#087443]">{completed}/{progression.length}</p>
+                    <p className="mt-1 text-[10px] font-semibold text-[#426453]">étapes terminées</p>
+                  </div>
                 </div>
-                <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5 sm:gap-2">
-                  {progression.map((e:any) => (
-                    <div key={e.key ?? e.code} className="min-w-0 rounded-lg border border-[#E0E7E3] bg-[#F8FAF9] p-2 sm:p-2.5">
-                      <div className="flex items-start gap-1.5">
-                        <CheckCircle className={e.statut === "termine" ? "h-3.5 w-3.5 shrink-0 text-primary" : "h-3.5 w-3.5 shrink-0 text-[#78857E]"} />
-                        <p className="min-w-0 text-[10px] sm:text-xs font-semibold leading-tight text-[#35463E]">{e.label}</p>
-                      </div>
-                      {e.date && <p className="mt-1 text-[9px] text-[#68766E]">{format(new Date(e.date), "dd/MM/yyyy", { locale: fr })}</p>}
+                <div className="h-2.5 overflow-hidden rounded-full bg-[#E8EEE9]">
+                  <div className="h-full rounded-full bg-[#16834D] transition-all" style={{ width: pct + "%" }} />
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-[#68766E]">
+                  <span>Avancement global</span><span className="font-bold text-[#087443]">{pct}%</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                  {phases.map(phase => (
+                    <div key={phase.id} className="min-w-0 rounded-xl border border-[#E2E9E4] bg-[#FAFCFA] p-3">
+                      <div className="mb-2 h-1.5 rounded-full bg-[#E8EEE9] overflow-hidden"><div className="h-full rounded-full" style={{ width:(phase.steps.length ? phase.done / phase.steps.length * 100 : 0) + "%", backgroundColor:phase.color }} /></div>
+                      <p className="text-[11px] font-bold leading-snug text-[#35463E]">{phase.title}</p>
+                      <p className="mt-1 text-[10px] text-[#68766E]">{phase.done}/{phase.steps.length} terminées</p>
                     </div>
+                  ))}
+                </div>
+                {nextStep && (
+                  <div className="flex items-start gap-2 rounded-xl border border-[#F1D9A8] bg-[#FFFAEF] p-3">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B7791F]" />
+                    <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-wide text-[#9A6417]">Prochaine étape</p><p className="text-xs font-semibold text-[#59431E]">{nextStep.label}</p></div>
+                  </div>
+                )}
+                <div className="space-y-2">
+                  {phases.map((phase,index) => (
+                    <details key={phase.id} open={phase.steps.some((step:any) => step === nextStep) || (!nextStep && index === phases.length - 1)} className="group rounded-xl border border-[#E2E9E4] bg-white">
+                      <summary className="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
+                        <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor:phase.color }} />
+                        <span className="min-w-0 flex-1 text-xs font-bold text-[#35463E]">{phase.title}</span>
+                        <span className="shrink-0 text-[10px] font-semibold text-[#68766E]">{phase.done}/{phase.steps.length}</span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-[#78857E] transition-transform group-open:rotate-90" />
+                      </summary>
+                      <div className="space-y-2 border-t border-[#EEF2EF] px-3 py-3">
+                        {phase.steps.map((step:any) => {
+                          const done = step.statut === "termine";
+                          const inProgress = step.statut === "en_cours";
+                          const dateLabel = formatStepDate(step.date);
+                          return (
+                            <div key={step.key ?? step.code ?? step.label} className="flex min-w-0 items-start gap-2.5 rounded-lg bg-[#F8FAF8] p-2.5">
+                              <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${done ? "bg-[#16834D] text-white" : inProgress ? "bg-amber-100 text-amber-700" : "bg-[#E9EEEA] text-[#78857E]"}`}>
+                                {done ? <CheckCircle className="h-3.5 w-3.5" /> : inProgress ? <Clock className="h-3.5 w-3.5" /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
+                              </span>
+                              <div className="min-w-0 flex-1"><p className="text-xs font-semibold leading-snug text-[#35463E]">{step.label}</p>{dateLabel && <p className="mt-1 text-[10px] text-[#78857E]">{dateLabel}</p>}</div>
+                              <span className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${done ? "bg-[#E4F3E9] text-[#16834D]" : inProgress ? "bg-amber-100 text-amber-700" : "bg-[#EEF1EF] text-[#69756E]"}`}>{done ? "Terminée" : inProgress ? "En cours" : "À venir"}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </details>
                   ))}
                 </div>
               </CardContent>
