@@ -117,12 +117,9 @@ export default function PhoneNumberField({
             aria-label={selected ? `Pays sélectionné : ${selected.name}. Cliquer pour modifier le pays et l’indicatif.` : "Choisir un pays et son indicatif"}
             aria-expanded={open}
             disabled={disabled}
-            className="h-11 w-[64px] min-w-[64px] shrink-0 justify-center gap-1 px-2 phone-input"
+            className="h-11 w-[64px] min-w-[64px] shrink-0 justify-center gap-1 overflow-hidden whitespace-nowrap px-2 phone-input"
           >
-            <span className="flex min-w-0 items-center gap-2">
-              <span aria-hidden="true">{selected ? countryFlag(selected.code) : "🌍"}</span>
-              <span className="font-medium">{selected?.callingCode || "+225"}</span>
-            </span>
+            <span className="flex min-w-0 items-center justify-center text-xl leading-none" aria-hidden="true">{selected ? countryFlag(selected.code) : "🌍"}</span>
             <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 opacity-50" />
           </Button>
         </PopoverTrigger>
