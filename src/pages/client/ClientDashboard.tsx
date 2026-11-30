@@ -19,7 +19,6 @@ import { TransactionStatusWidget } from "@/components/client/TransactionStatusWi
 const MapTab = lazy(() => import("@/components/plantation/tabs/MapTab").then((m) => ({ default: m.MapTab })));
 import AccessCodePanel from "@/components/client/AccessCodePanel";
 import PortalNotificationCenter from "@/components/client/PortalNotificationCenter";
-import PromoFloating from "@/components/client/PromoFloating";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const clientIsDemo = (client: any) => client?.demo === true || sessionStorage.getItem("agri_demo") === "1";
