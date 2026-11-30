@@ -41,6 +41,12 @@ const ClientPortal = () => {
   const lastRestoreFetchAt = useRef(0);
 
   const pathname = location.pathname;
+
+  // Chaque changement de vue privée doit ramener l'utilisateur au début de la page.
+  // Cela rend immédiatement visibles l'en-tête et les onglets de « Ma Plantation ».
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   const isPaymentReturn = pathname === "/paiement/retour";
   const paymentPlantationId = pathname === "/paiements" ? searchParams.get("plantation_id") : null;
   const isHome = pathname === "/";
