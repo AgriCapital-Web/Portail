@@ -100,7 +100,10 @@ export function useAutoRefresh(
     };
 
 
-    refresh(false);
+    // Le portail a déjà chargé les données à la connexion ou à la restauration.
+    // Le premier rafraîchissement automatique attend l'intervalle pour éviter
+    // plusieurs appels concurrents à client-portal-data au montage.
+    setStatus("connecting");
     const timer = setInterval(() => refresh(true), intervalMs);
 
     const scheduleRefresh = (trigger = "realtime") => {
