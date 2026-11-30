@@ -219,6 +219,9 @@ const ClientPortal = () => {
   );
 
   const handleLogin = (clientData: any, plants: any[], paies: any[]) => {
+    // Les données viennent d'être chargées et validées par ClientHome.
+    // Évite une seconde restauration immédiate lors du passage vers /dashboard.
+    lastRestoreFetchAt.current = Date.now();
     setClient(clientData);
     setPlantations(plants);
     setPaiements(paies);
