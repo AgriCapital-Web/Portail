@@ -66,7 +66,8 @@ const ClientHome = ({ onLogin }: ClientHomeProps) => {
       body: { access_token: token },
     });
     if (error || !data?.success) {
-      throw new Error(data?.error || error?.message || "Impossible de charger votre espace client.");
+      const detail = await getFunctionErrorMessage(error, data?.error || "Impossible de charger votre espace client.");
+      throw new Error(detail);
     }
     saveSession(data, token, demo || data.client?.demo === true);
   };
