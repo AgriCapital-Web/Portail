@@ -3,7 +3,7 @@ import { CalendarClock, Check, ChevronDown, ChevronUp, Gift, X } from "lucide-re
 
 type PromoFloatingProps = { mode?: "welcome" | "compact" };
 
-const START = new Date("2026-12-01T00:00:00");
+const DISPLAY_FROM = new Date("2026-11-30T00:00:00");
 const END = new Date("2027-01-01T00:00:00");
 
 export default function PromoFloating({ mode = "compact" }: PromoFloatingProps) {
@@ -11,7 +11,7 @@ export default function PromoFloating({ mode = "compact" }: PromoFloatingProps) 
   const [expanded, setExpanded] = useState(mode === "welcome");
   const [seconds, setSeconds] = useState(30);
   const rootRef = useRef<HTMLDivElement>(null);
-  const active = now >= START && now < END;
+  const active = now >= DISPLAY_FROM && now < END;
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 1000);
@@ -48,7 +48,7 @@ export default function PromoFloating({ mode = "compact" }: PromoFloatingProps) 
       </div>
       <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/15 bg-white/10 p-3 text-xs leading-relaxed text-white/90">
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F4C36B]" />
-        <span>Parrainez 1 hectare et profitez de 50 % de réduction sur votre prochaine mensualité.</span>
+        <span>Parrainez 1 hectare et bénéficiez de 50 % de réduction sur une mensualité.</span>
       </div>
     </>
   );
