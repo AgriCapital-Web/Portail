@@ -48,7 +48,7 @@ export default function PromoFloating({ mode = "compact" }: PromoFloatingProps) 
       </div>
       <div className="mt-4 flex items-start gap-2 rounded-xl border border-white/15 bg-white/10 p-3 text-xs leading-relaxed text-white/90">
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F4C36B]" />
-        <span>Parrainez 1 hectare et bénéficiez de 50 % de réduction sur une mensualité.</span>
+        <span>Parrainez 1 hectare et bénéficiez de 50 % de réduction.</span>
       </div>
     </>
   );
