@@ -323,7 +323,8 @@ const ClientPortal = () => {
   return (
     <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center text-primary">Chargement de votre espace…</div>}>
       <>
-        {client && !isHome && !isPaymentReturn && <PromoFloating mode="compact" />}\n        {renderView()}
+        {client && !isHome && !isPaymentReturn && <PromoFloating mode="compact" />}
+        {renderView()}
       </>
     </Suspense>
   );
