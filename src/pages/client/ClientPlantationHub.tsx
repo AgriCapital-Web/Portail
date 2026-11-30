@@ -80,7 +80,7 @@ const ClientPlantationHub = ({ client, plantations, initialPlantationId, onPlant
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-3 sm:px-4 lg:px-8 w-full max-w-[1400px] py-4 lg:py-6 min-h-[calc(100svh-150px)]">
+      <main className="client-page-content flex-1 container mx-auto px-3 sm:px-4 lg:px-8 w-full max-w-[1400px] py-4 lg:py-6 min-h-[calc(100svh-150px)]">
         {isPalmTerroir && <div className="mb-4 rounded-2xl border border-[#B9D8C8] bg-white p-4 sm:p-5 text-base leading-relaxed text-[#405149] shadow-sm"><strong className="text-[#00643C]">PalmTerroir :</strong> après la mise en terre, les travaux réguliers d’entretien et les intrants restent à la charge du client. AgriCapital assure l’encadrement, les recommandations et le suivi technique.</div>}
         <Tabs defaultValue="overview" className="w-full min-h-[520px]">
           <TabsList className="w-full flex overflow-x-auto no-scrollbar h-auto p-1.5 bg-white border border-[#D9E2DD] shadow-sm backdrop-blur rounded-xl mb-4 justify-start gap-1">
