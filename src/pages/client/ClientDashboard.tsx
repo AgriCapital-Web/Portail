@@ -196,16 +196,23 @@ const ClientDashboard = ({
         {/* Accès principal à la plantation : placé immédiatement en haut de l'accueil */}
         {plantations.length > 0 && (
           <Button
+            type="button"
             onClick={onPlantationHub}
-            className="w-full min-h-[68px] lg:col-span-12 flex items-center gap-3 rounded-2xl border border-[#B9DCC8] bg-white px-4 py-3 text-[#145C3B] shadow-sm hover:bg-[#F3FAF5] hover:shadow-md"
-            variant="outline"
+            className="group relative w-full min-h-[76px] lg:col-span-12 flex items-center gap-4 overflow-hidden rounded-2xl border-0 bg-gradient-to-r from-[#087443] via-[#0B8750] to-[#16A05F] px-4 py-4 text-white shadow-[0_8px_24px_rgba(0,100,60,0.28)] ring-1 ring-[#0B8750]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,100,60,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5B942]/70 active:translate-y-0"
           >
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#E6F4EB] text-[#16834D]"><Leaf className="h-5 w-5" /></span>
-            <span className="min-w-0 flex-1 text-left">
-              <span className="block text-sm font-extrabold">Ma Plantation</span>
-              <span className="mt-0.5 block text-[11px] font-medium text-[#68766E]">Accéder au suivi, à la carte, aux médias et aux rapports</span>
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/15 shadow-inner transition-transform duration-200 group-hover:scale-105">
+              <Leaf className="h-6 w-6 text-white" />
             </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-[#16834D]" />
+            <span className="min-w-0 flex-1 text-left">
+              <span className="block text-base font-extrabold tracking-wide">Ma Plantation</span>
+              <span className="mt-1 block text-xs font-medium text-white/85">Suivi · Progression · Photos · Carte · Rapports</span>
+              <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#087443]">
+                Ouvrir mon espace plantation <ArrowRight className="h-3 w-3" />
+              </span>
+            </span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-1">
+              <ArrowRight className="h-5 w-5" />
+            </span>
           </Button>
         )}
 
@@ -438,18 +445,6 @@ const ClientDashboard = ({
             </Card>
           );
         })()}
-
-        <Button onClick={onPlantationHub} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 text-white lg:col-span-6">
-          <div className="h-10 w-10 rounded-xl bg-white/20 flex items-center justify-center"><Leaf className="h-5 w-5" /></div>
-          <span className="flex-1 text-left">Ma Plantation<span className="block text-[10px] font-normal opacity-80">Progression · Médias · Carte · Rapports</span></span>
-          <ArrowRight className="h-5 w-5" />
-        </Button>
-
-        {canPay && <Button onClick={() => handlePayment()} className="w-full h-14 lg:h-16 text-base font-bold gap-3 shadow-xl rounded-2xl btn-brand lg:col-span-6">
-          <CreditCard className="h-5 w-5" />
-          <span className="flex-1 text-left">Effectuer un paiement</span>
-          <ArrowRight className="h-5 w-5" />
-        </Button>}
 
         {financialClient && <div className="lg:col-span-12"><TransactionStatusWidget paiements={paiements} limit={5} /></div>}
 
