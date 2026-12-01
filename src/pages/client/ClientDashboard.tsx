@@ -214,9 +214,9 @@ const ClientDashboard = ({
                 onClick={() => paymentArrears > 0
                   ? handlePayment({ prefillAmount: paymentArrears, prefillType: "arriere" })
                   : handlePayment()}
-                className={`h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${plantations.length === 0 ? "col-span-2" : ""} border border-[#F59E0B] bg-[#087443] px-2 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#06663A] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2`}
+                className={`h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${plantations.length === 0 ? "col-span-2" : ""} border border-[#D99400] bg-gradient-to-r from-[#F7C64A] to-[#F0A51B] px-2 text-[#17432C] shadow-sm transition-all hover:-translate-y-0.5 hover:from-[#F2B92E] hover:to-[#E89A0D] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#D99400] focus-visible:ring-offset-2`}
               >
-                <Wallet className="h-5 w-5 shrink-0" />
+                <Wallet className="h-5 w-5 shrink-0 text-[#17432C]" />
                 <span className="truncate text-sm font-extrabold sm:text-base">
                   {paymentLateDays > 0 || paymentArrears > 0 ? <><span className="sm:hidden">Rattraper</span><span className="hidden sm:inline">Rattraper mon retard</span></> : <><span className="sm:hidden">Avancer</span><span className="hidden sm:inline">Avancer mon solde</span></>}
                 </span>
