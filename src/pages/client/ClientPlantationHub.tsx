@@ -74,7 +74,16 @@ const ClientPlantationHub = ({ client, plantations, initialPlantationId, onPlant
               <div className="min-w-0 flex-1 sm:w-56 sm:flex-none">
                 <PlantationSelector plantations={plantations.filter((p:any)=>!canShowPayments(client) || !client?.has_financial_subscriptions || p.client_id===client?.id)} selectedId={selectedId} onChange={(id) => { setSelectedId(id); onPlantationChange?.(id); }} />
               </div>
-              {canPaySelectedPlantation && plantation?.acquisition_id && <Button type="button" onClick={() => onPayment?.(plantation.id)} className="shrink-0 bg-white text-[#00643C] hover:bg-white/90"><CreditCard className="mr-2 h-4 w-4" />Payer</Button>}
+              {canPaySelectedPlantation && plantation?.acquisition_id && (
+                <Button
+                  type="button"
+                  onClick={() => onPayment?.(plantation.id)}
+                  className="shrink-0 border-2 border-white bg-[#F59E0B] text-white shadow-sm transition-colors hover:border-white hover:bg-[#E58A00] hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2"
+                >
+                  <CreditCard className="mr-2 h-4 w-4" />
+                  Payer
+                </Button>
+              )}
             </div>
           </div>
         </div>
