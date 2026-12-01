@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!api|assets|icons).*)",
+      "source": "/((?!api|assets|icons|confidentialite\\.html$|conditions-utilisation\\.html$).*)",
       "destination": "/index.html"
     }
   ],

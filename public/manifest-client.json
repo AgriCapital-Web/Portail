@@ -17,9 +17,13 @@
       "purpose": "any"
     }
   ],
-  "categories": ["finance", "lifestyle"],
+  "categories": [
+    "finance",
+    "lifestyle"
+  ],
   "lang": "fr-CI",
   "dir": "ltr",
   "prefer_related_applications": false,
-  "related_applications": []
+  "related_applications": [],
+  "version": "1.2.6"
 }
