@@ -1,4 +1,4 @@
-const CACHE_NAME = "agricapital-client-shell-v22";
+const CACHE_NAME = "agricapital-client-shell-v23";
 const APP_ORIGIN = self.location.origin;
 const BRAND_ICON = "/brand-icon.svg?v=20261130-8";
 const BRAND_LOGO = "/logo-agricapital.png?v=20261124-1";
@@ -9,7 +9,7 @@ self.addEventListener("install", (event) => {
     await cache.addAll([
       "/",
       "/index.html",
-      "/manifest-client.json?v=20261124-1",
+      "/manifest-client.json?v=20261201-1",
       BRAND_ICON,
       BRAND_LOGO,
     ]);
