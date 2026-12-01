@@ -278,7 +278,6 @@ const ClientPayment = ({ client, plantations, paiements = [], onBack, initialPla
                   {plantations.filter((p: any) => p.client_id === client?.id).map((p: any) => <SelectItem key={p.id} value={p.id}>{p.nom_plantation || p.id_unique || "Plantation"} · {Number(p.superficie_ha || 0).toLocaleString("fr-FR")} ha</SelectItem>)}
                 </SelectContent>
               </Select>
-              <p className="text-xs text-muted-foreground">{selectedPlantation === "all" ? "Le montant cumule les souscriptions payantes actives. Chaque échéancier conserve sa propre durée." : "Le paiement sera rattaché uniquement à cette plantation et à sa souscription."}</p>
               {plantation?.paiement_etat?.sans_contrat_financier && <p className="text-sm text-amber-700">Cette plantation bénéficiaire n’a pas de souscription financière active. Choisissez le compte global ou une plantation payante.</p>}
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -290,7 +289,6 @@ const ClientPayment = ({ client, plantations, paiements = [], onBack, initialPla
               {!isDemoAccount && dbMonthlyDue <= 0 ? (
                 <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 space-y-2">
                   <p className="font-bold text-sm">Aucune mensualité n’est actuellement exigible.</p>
-                  <p className="text-sm text-muted-foreground">Votre mensualité prévue est de {fmt(dbMonthlyBase)}. Le paiement sera disponible à partir de la date prévue au contrat.</p>
                 </div>
               ) : (
                 <>
@@ -299,7 +297,6 @@ const ClientPayment = ({ client, plantations, paiements = [], onBack, initialPla
                 <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 space-y-3">
                   <div>
                     <p className="text-sm font-black text-destructive">Vous avez un arriéré</p>
-                    <p className="text-sm text-muted-foreground">Vous pouvez le rattraper maintenant, sans créer de nouvelle échéance.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div className="rounded-lg bg-background p-3"><p className="text-muted-foreground">Arriéré réel</p><p className="font-black">{fmt(dbArrears)}</p></div>
@@ -319,11 +316,10 @@ const ClientPayment = ({ client, plantations, paiements = [], onBack, initialPla
                 {choices.map((choice) => <Button variant="outline" key={choice.value} type="button" onClick={() => setPaymentMode(choice.value)} className={"rounded-lg border-2 p-3 text-left text-sm font-bold transition-all " + (paymentMode === choice.value ? "border-primary bg-primary/5" : "border-border hover:border-primary/40")}>{choice.label}</Button>)}
               </div>
 
-              {paymentMode === "custom" && <div className="space-y-2"><Label>Montant à payer maintenant</Label><Input type="number" min="1" step="1" value={customAmount} onChange={(e) => setCustomAmount(e.target.value)} placeholder="Ex. 25000" /><p className="text-sm text-muted-foreground">Ce montant est payé maintenant. Aucun paiement futur n'est créé.</p></div>}
+              {paymentMode === "custom" && <div className="space-y-2"><Label>Montant à payer maintenant</Label><Input type="number" min="1" step="1" value={customAmount} onChange={(e) => setCustomAmount(e.target.value)} placeholder="Ex. 25000" /></div>}
 
               <div className="rounded-lg bg-muted/30 p-4 space-y-2">
                 <div className="flex justify-between text-sm"><span>Montant à payer maintenant</span><strong className="text-primary">{fmt(montantTotal)}</strong></div>
-                <p className="text-sm text-muted-foreground"></p>
               </div>
             
                 </>
@@ -344,7 +340,6 @@ const ClientPayment = ({ client, plantations, paiements = [], onBack, initialPla
             </div>}
 
             <Button onClick={handleSubmit} disabled={loading || (!plantation && selectedPlantation !== "all" && !isPreActivation) || (!isDemoAccount && typePaiement === "mensualite" && dbMonthlyDue <= 0) || (montantTotal <= 0 && !isPiFree)} className="w-full h-14 rounded-lg font-bold">{loading ? <Loader2 className="h-5 w-5 mr-2 animate-spin" /> : <CreditCard className="h-5 w-5 mr-2" />}{isPreActivation ? "Payer le paiement initial" : isPiFree ? "Activer ma plantation (0 F)" : (isDemoAccount ? "Payer maintenant (simulation)" : "Payer maintenant")}</Button>
-            <p className="text-sm text-center text-muted-foreground">{isPreActivation ? "Après confirmation du paiement initial, votre compte client sera activé automatiquement selon les conditions de votre contrat." : "Votre choix indique uniquement le montant que vous souhaitez régler maintenant. Aucun paiement futur ni échéancier n'est créé."}</p>
           </CardContent>
         </Card>
 

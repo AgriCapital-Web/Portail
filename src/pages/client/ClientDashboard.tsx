@@ -193,27 +193,37 @@ const ClientDashboard = ({
 
       <main className="client-page-content flex-1 container mx-auto px-3 min-[420px]:px-4 sm:px-5 lg:px-8 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 w-full max-w-[1400px] pb-8 lg:pb-12 pt-4 lg:pt-6 min-w-0">
         
-        {/* Accès principal à la plantation : placé immédiatement en haut de l'accueil */}
-        {plantations.length > 0 && (
-          <Button
-            type="button"
-            onClick={onPlantationHub}
-            className="group relative w-full min-h-[76px] lg:col-span-12 flex items-center gap-4 overflow-hidden rounded-2xl border-0 bg-gradient-to-r from-[#087443] via-[#0B8750] to-[#16A05F] px-4 py-4 text-white shadow-[0_8px_24px_rgba(0,100,60,0.28)] ring-1 ring-[#0B8750]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,100,60,0.34)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F5B942]/70 active:translate-y-0"
-          >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-white/20 bg-white/15 shadow-inner transition-transform duration-200 group-hover:scale-105">
-              <Leaf className="h-6 w-6 text-white" />
-            </span>
-            <span className="min-w-0 flex-1 text-left">
-              <span className="block text-base font-extrabold tracking-wide">Ma Plantation</span>
-              <span className="mt-1 block text-xs font-medium text-white/85">Suivi · Progression · Photos · Carte · Rapports</span>
-              <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#087443]">
-                Ouvrir mon espace plantation <ArrowRight className="h-3 w-3" />
-              </span>
-            </span>
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-1">
-              <ArrowRight className="h-5 w-5" />
-            </span>
-          </Button>
+        {/* Accès directs : plantation et paiement */}
+        {(plantations.length > 0 || canPay) && (
+          <div className="grid grid-cols-2 gap-3 lg:col-span-12">
+            {plantations.length > 0 && (
+              <Button
+                type="button"
+                onClick={onPlantationHub}
+                variant="outline"
+                className={`group h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${!canPay ? "col-span-2" : ""} border-[1.5px] border-[#F59E0B] bg-white px-2 text-[#00643C] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#E58A00] hover:bg-[#FFF9EC] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2`}
+              >
+                <Leaf className="h-5 w-5 shrink-0 text-[#087443]" />
+                <span className="truncate text-sm font-extrabold sm:text-base">Ma plantation</span>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#D97706] transition-transform group-hover:translate-x-0.5" />
+              </Button>
+            )}
+            {canPay && (
+              <Button
+                type="button"
+                onClick={() => paymentArrears > 0
+                  ? handlePayment({ prefillAmount: paymentArrears, prefillType: "arriere" })
+                  : handlePayment()}
+                className={`h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${plantations.length === 0 ? "col-span-2" : ""} border border-[#F59E0B] bg-[#087443] px-2 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#06663A] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2`}
+              >
+                <Wallet className="h-5 w-5 shrink-0" />
+                <span className="truncate text-sm font-extrabold sm:text-base">
+                  {paymentLateDays > 0 || paymentArrears > 0 ? <><span className="sm:hidden">Rattraper</span><span className="hidden sm:inline">Rattraper mon retard</span></> : <><span className="sm:hidden">Avancer</span><span className="hidden sm:inline">Avancer mon solde</span></>}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Button>
+            )}
+          </div>
         )}
 
         {/* Profile Card */}
@@ -313,7 +323,6 @@ const ClientDashboard = ({
               <div className="rounded-xl bg-muted/30 p-3"><p className="text-[10px] text-muted-foreground">Prochaine échéance</p><p className="font-bold">{client?.prochaine_echeance ? format(new Date(client.prochaine_echeance), "dd/MM/yyyy", { locale: fr }) : "—"}</p></div>
               <div className="rounded-xl bg-muted/30 p-3"><p className="text-[10px] text-muted-foreground">Montant de l’échéance</p><p className="font-bold">{Number(paymentState?.mensualite?.montant_a_payer || paymentState?.mensualite?.montant || 0) > 0 ? fmt(Number(paymentState?.mensualite?.montant_a_payer || paymentState?.mensualite?.montant || 0)) : "—"}</p></div>
             </div>
-            <Button onClick={() => paymentArrears > 0 ? handlePayment({ prefillAmount: paymentArrears, prefillType: "arriere" }) : handlePayment()} className="rounded-xl btn-brand">{paymentArrears > 0 ? "Rattraper" : "Effectuer un paiement"}</Button>
           </CardContent>        </Card>}
 
         {(() => {
