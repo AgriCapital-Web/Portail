@@ -201,7 +201,7 @@ const ClientDashboard = ({
                 type="button"
                 onClick={onPlantationHub}
                 variant="outline"
-                className="group h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl border-[1.5px] border-[#F59E0B] bg-white px-2 text-[#00643C] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#E58A00] hover:bg-[#FFF9EC] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
+                className={`group h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${!canPay ? "col-span-2" : ""} border-[1.5px] border-[#F59E0B] bg-white px-2 text-[#00643C] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#E58A00] hover:bg-[#FFF9EC] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
               >
                 <Leaf className="h-5 w-5 shrink-0 text-[#087443]" />
                 <span className="truncate text-sm font-extrabold sm:text-base">Ma plantation</span>
@@ -214,11 +214,11 @@ const ClientDashboard = ({
                 onClick={() => paymentArrears > 0
                   ? handlePayment({ prefillAmount: paymentArrears, prefillType: "arriere" })
                   : handlePayment()}
-                className="h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl border border-[#F59E0B] bg-[#087443] px-2 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#06663A] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
+                className={`h-[68px] w-full min-w-0 justify-center gap-2 rounded-2xl ${plantations.length === 0 ? "col-span-2" : ""} border border-[#F59E0B] bg-[#087443] px-2 text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#06663A] hover:shadow-md focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
               >
                 <Wallet className="h-5 w-5 shrink-0" />
                 <span className="truncate text-sm font-extrabold sm:text-base">
-                  {paymentLateDays > 0 || paymentArrears > 0 ? "Rattraper" : "Avancer mon solde"}
+                  {paymentLateDays > 0 || paymentArrears > 0 ? <><span className="sm:hidden">Rattraper</span><span className="hidden sm:inline">Rattraper mon retard</span></> : <><span className="sm:hidden">Avancer</span><span className="hidden sm:inline">Avancer mon solde</span></>}
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </Button>
