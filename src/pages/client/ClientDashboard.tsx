@@ -218,7 +218,7 @@ const ClientDashboard = ({
               >
                 <Wallet className="h-5 w-5 shrink-0" />
                 <span className="truncate text-sm font-extrabold sm:text-base">
-                  {paymentArrears > 0 ? "Rattraper mon retard" : "Avancer mon solde"}
+                  {paymentLateDays > 0 || paymentArrears > 0 ? "Rattraper" : "Avancer mon solde"}
                 </span>
                 <ArrowRight className="h-4 w-4 shrink-0" />
               </Button>
