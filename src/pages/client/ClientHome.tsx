@@ -361,6 +361,7 @@ const ClientHome = ({ onLogin }: ClientHomeProps) => {
                 <ShieldCheck className="h-3.5 w-3.5" /> Accès sécurisé à votre espace personnel
               </p>
               <div className="mt-2 flex flex-wrap justify-center gap-3 text-[10px] sm:text-xs text-muted-foreground"><a className="underline underline-offset-2" href="/confidentialite.html">Confidentialité</a><a className="underline underline-offset-2" href="/conditions-utilisation.html">Conditions d’utilisation</a></div>
+              <p className="mt-1 text-[10px] text-muted-foreground/80">Version 1.2.6</p>
             </div>
           </section>
         </div>
