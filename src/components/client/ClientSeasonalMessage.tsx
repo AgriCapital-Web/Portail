@@ -58,7 +58,8 @@ const localDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Abi
 export default function ClientSeasonalMessage() {
   const active = useMemo(() => {
     const today = localDate();
-    const year = Number(today.slice(0, 4));\n    return [...campaigns, ...movableCampaigns(year)].find((item) => today >= item.from && today < item.until) ?? null;
+    const year = Number(today.slice(0, 4));
+    return [...campaigns, ...movableCampaigns(year)].find((item) => today >= item.from && today < item.until) ?? null;
   }, []);
   const [open, setOpen] = useState(false);
   const [launcher, setLauncher] = useState(false);
