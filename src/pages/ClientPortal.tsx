@@ -10,7 +10,7 @@ const ClientPlantationHub = lazy(() => import("./client/ClientPlantationHub"));
 const StakeholderDashboard = lazy(() => import("./client/StakeholderDashboard"));
 import { useAutoRefresh } from "@/hooks/useAutoRefresh";
 import { supabase } from "@/integrations/supabase/client";
-import ClientSeasonalMessage from "@/components/client/ClientSeasonalMessage";
+import PromoFloating from "@/components/client/PromoFloating";
 
 type PrivateView = "dashboard" | "payment" | "plantation-hub";
 const SESSION_KEYS = [
@@ -329,7 +329,7 @@ const ClientPortal = () => {
   return (
     <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center text-primary">Chargement de votre espace…</div>}>
       <>
-        {client && !isHome && !isPaymentReturn && <ClientSeasonalMessage />}
+        {client && !isHome && !isPaymentReturn && <PromoFloating mode="compact" />}
         {renderView()}
       </>
     </Suspense>
