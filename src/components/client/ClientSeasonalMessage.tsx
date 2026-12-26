@@ -17,12 +17,48 @@ const campaigns: Campaign[] = [
   { id: "all-saints", title: "Toussaint", message: "En cette journée de la Toussaint, AgriCapital adresse ses pensées respectueuses à toutes les familles qui se recueillent et honorent la mémoire de leurs proches.", from: "2027-11-01", until: "2027-11-02" },
   { id: "christmas", title: "Joyeux Noël", message: "En cette fête de Noël, toute l’équipe AgriCapital vous adresse, ainsi qu’à votre famille, ses pensées les plus chaleureuses. Que cette période vous apporte paix, joie et sérénité. Merci pour votre confiance et pour le chemin parcouru ensemble.", from: "2027-12-24", until: "2027-12-27" },
 ];
+
+const utcDate = (year: number, month: number, day: number) => new Date(Date.UTC(year, month - 1, day));
+const dateKey = (date: Date) => date.toISOString().slice(0, 10);
+const shiftDays = (date: Date, amount: number) => { const next = new Date(date); next.setUTCDate(next.getUTCDate() + amount); return next; };
+function movableCampaigns(year: number): Campaign[] {
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const easter = utcDate(year, Math.floor((h + l - 7 * m + 114) / 31), ((h + l - 7 * m + 114) % 31) + 1);
+  const range = (id: string, title: string, message: string, start: Date, end: Date): Campaign =>
+    ({ id, title, message, from: dateKey(start), until: dateKey(shiftDays(end, 1)) });
+  const results: Campaign[] = [
+    range("good-friday", "Vendredi saint", "En cette journée de recueillement, AgriCapital adresse ses pensées respectueuses à ses clients et à toutes les familles qui l’observent. Que la paix vous accompagne.", shiftDays(easter, -2), shiftDays(easter, -2)),
+    range("easter", "Joyeuses fêtes de Pâques", "Que Pâques soit pour vous et vos proches un temps d’espérance, de paix et de renouveau. Toute l’équipe AgriCapital vous souhaite de belles fêtes.", shiftDays(easter, -1), shiftDays(easter, 1)),
+    range("ascension", "Bonne fête de l’Ascension", "AgriCapital souhaite une belle fête de l’Ascension à tous ses clients et à leurs familles qui la célèbrent. Paix et sérénité à chacun.", shiftDays(easter, 39), shiftDays(easter, 39)),
+    range("pentecost", "Bonne fête de Pentecôte", "Que cette fête soit un moment de paix, de fraternité et de partage pour vous et vos proches. Bonne Pentecôte.", shiftDays(easter, 49), shiftDays(easter, 50)),
+  ];
+  const hijri = (month: number, day: number) => {
+    try {
+      for (let date = utcDate(year, 1, 1); date <= utcDate(year, 12, 31); date = shiftDays(date, 1)) {
+        const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "Africa/Abidjan", month: "numeric", day: "numeric" }).formatToParts(date);
+        const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+        if (Number(values.month) === month && Number(values.day) === day) return date;
+      }
+    } catch { /* Calendar not available in this browser. */ }
+    return null;
+  };
+  const ramadan = hijri(9, 1), shawwal = hijri(10, 1), tabaski = hijri(12, 10);
+  if (ramadan && shawwal) results.push(
+    range("ramadan", "Ramadan Moubarak", "En ce mois de Ramadan, AgriCapital adresse à ses clients musulmans et à leurs familles ses vœux de foi, de patience, de solidarité et de paix. Que ce mois vous apporte sérénité et bénédictions.", ramadan, shiftDays(shawwal, -1)),
+    range("eid-al-fitr", "Bonne fête de l’Aïd el-Fitr", "À l’occasion de l’Aïd el-Fitr, toute l’équipe AgriCapital souhaite une excellente fête à ses clients musulmans et à leurs proches. Paix, partage et fraternité à toutes les familles.", shiftDays(shawwal, -1), shiftDays(shawwal, 1)),
+  );
+  if (tabaski) results.push(range("eid-al-adha", "Bonne fête de la Tabaski", "À l’occasion de la Tabaski, AgriCapital adresse à ses clients et à leurs familles ses meilleurs vœux de paix, de partage et de solidarité.", shiftDays(tabaski, -1), shiftDays(tabaski, 1)));
+  return results;
+}
+
 const localDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Abidjan", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
 export default function ClientSeasonalMessage() {
   const active = useMemo(() => {
     const today = localDate();
-    return campaigns.find((item) => today >= item.from && today < item.until) ?? null;
+    const year = Number(today.slice(0, 4));\n    return [...campaigns, ...movableCampaigns(year)].find((item) => today >= item.from && today < item.until) ?? null;
   }, []);
   const [open, setOpen] = useState(false);
   const [launcher, setLauncher] = useState(false);
