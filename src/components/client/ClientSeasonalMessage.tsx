@@ -111,14 +111,14 @@ export default function ClientSeasonalMessage() {
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-[#036E35]" />
             <button type="button" onClick={close} aria-label="Fermer le message"
               className="absolute right-3 top-3 rounded-full p-2 text-[#315642] transition hover:bg-[#E8F1EB]"><X className="h-5 w-5" /></button>
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F1EB] text-[#036E35]">
+            <div className="mx-auto mt-[58px] mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8F1EB] text-[#036E35]">
               <Gift className="h-7 w-7" />
             </div>
             <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#036E35]">Un mot de votre équipe AgriCapital</p>
             <h2 id="client-seasonal-title" className="mt-3 text-2xl font-black leading-tight text-[#173D2A] sm:text-3xl">{active.title}</h2>
             <div className="mx-auto my-5 h-1 w-14 rounded-full bg-[#D5B15C]" />
-            <p className="text-sm leading-7 text-[#40594A]">{active.message}</p>
-            <p className="mt-5 text-xs font-bold tracking-wide text-[#036E35]">Merci de votre confiance.</p>
+            <p className="mt-2 text-sm leading-7 text-[#40594A]">{active.message}</p>
+            <p className="mt-8 text-xs font-bold tracking-wide text-[#036E35]">Merci de votre confiance.</p>
             <button type="button" onClick={close} className="mt-6 min-h-11 rounded-full bg-[#036E35] px-7 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#02572A]">Merci, continuer</button>
           </section>
         </div>
